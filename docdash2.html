@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DocDash – QueueZero</title>
+<style>
+:root{--bg:#fafaf9;--fg:#18181b;--mut:#71717a;--line:#e7e5e4;--card:#fff;--ac:#0d9488;--acs:#ccfbf1;--on:#fff;--warn:#d97706;--ok:#16a34a;--bad:#dc2626;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0c;--fg:#f4f4f5;--mut:#a1a1aa;--line:#27272a;--card:#141416;--ac:#2dd4bf;--acs:#0f2e2b;--on:#042f2e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0b0c;--fg:#f4f4f5;--mut:#a1a1aa;--line:#27272a;--card:#141416;--ac:#2dd4bf;--acs:#0f2e2b;--on:#042f2e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--bg)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}main.wrap{padding-top:28px;padding-bottom:64px}
+.h{display:flex;align-items:center;gap:16px;height:56px}
+.lg{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.02em;color:var(--fg);text-decoration:none}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ac);color:var(--ac);animation:pl 1.8s infinite}
+nav{display:flex;gap:2px;flex:1;overflow-x:auto}
+.t{background:none;border:0;color:var(--mut);font:inherit;padding:16px 12px;cursor:pointer;position:relative;white-space:nowrap;transition:color .2s}
+.t:hover,.t.on{color:var(--fg)}
+.t::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--ac);transform:scaleX(0);transition:transform .3s}
+.t.on::after{transform:scaleX(1)}
+.n{background:var(--ac);color:var(--on);border-radius:9px;padding:0 6px;font-size:11px;margin-left:5px}
+.b{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,background .2s,border-color .2s}
+.b:hover{border-color:var(--ac)}.b:active{transform:scale(.97)}
+.b.p,.b.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.fw{width:100%}
+.rp{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);animation:rp .6s ease-out;pointer-events:none}
+input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;outline:0;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+.tb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}.tb input{flex:1;min-width:160px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;transition:transform .25s,box-shadow .25s}
+.g .card:hover{transform:translateY(-3px);box-shadow:0 10px 30px -12px rgba(0,0,0,.25)}
+.in .card{animation:up .5s both;animation-delay:calc(var(--i,0)*60ms)}
+.card h3{margin:0;font-size:16px;font-weight:600}
+.r{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.m{color:var(--mut);margin:2px 0;font-size:14px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.st small,.lb{display:block;color:var(--mut);font-size:12px}.st b{font-size:18px;font-weight:600}
+.big{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1}
+b.pop{display:inline-block;animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
+.s{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);white-space:nowrap}
+.s i{width:7px;height:7px;border-radius:50%;background:var(--mut)}
+.s.ok i{background:var(--ok);color:var(--ok);animation:pl 1.8s infinite}.s.wn i{background:var(--warn)}.s.bd i{background:var(--bad)}
+.q{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.q span{padding:4px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;animation:pop .4s both}
+.q .e{border-color:var(--bad);color:var(--bad)}.q button{border:0;background:none;color:var(--ac);cursor:pointer;font:inherit;padding:0 0 0 6px}
+.bn{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:14px;background:var(--acs)}
+.bn.wn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.bn.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.rg{display:flex;gap:16px;align-items:center}
+.rg svg{width:72px;height:72px;transform:rotate(-90deg);flex:none}
+.rg circle{fill:none;stroke-width:5;stroke-linecap:round}.rg .bg{stroke:var(--line)}
+.rg .fg{stroke:var(--ac);stroke-dasharray:163.4;animation:rn 1s cubic-bezier(.2,.8,.2,1) both}
+.cd{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.bar{height:4px;border-radius:4px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:var(--w);background:var(--ac);animation:gr .9s cubic-bezier(.2,.8,.2,1) both}
+.sp{display:flex;align-items:flex-end;gap:6px;height:48px}
+.sp i{width:14px;height:var(--h);background:var(--ac);border-radius:3px;animation:gh .6s both}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hm{display:grid;grid-template-columns:36px repeat(5,1fr);gap:5px;align-items:center;margin-top:14px}
+.hm small{color:var(--mut);font-size:12px;text-align:center}
+.ce{height:36px;border-radius:7px;background:color-mix(in srgb,var(--warn) calc(var(--v)*1%),var(--acs));animation:pop .5s both;animation-delay:calc(var(--j)*20ms)}
+.ce.bs{outline:2px solid var(--ac);outline-offset:2px}
+.sm{background:var(--acs);border-radius:14px 14px 14px 4px;padding:10px 12px;margin:8px 0;font-size:14px;max-width:440px;animation:up .4s both}
+.sm small{display:block;color:var(--mut)}
+.em{color:var(--mut);padding:48px 0;text-align:center}
+.ov{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.on{opacity:1;pointer-events:auto}
+.md{width:min(400px,92vw);display:grid;gap:12px;transform:scale(.94) translateY(10px);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.ov.on .md{transform:none}.md.sk{animation:sk .4s}
+label{display:grid;gap:6px;font-size:13px;color:var(--mut)}
+.seg{display:flex;gap:6px}.seg .b{flex:1}
+#ts{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;z-index:40}
+.ts{background:var(--fg);color:var(--bg);padding:12px 16px;border-radius:12px;max-width:340px;font-size:14px;animation:ti .4s cubic-bezier(.2,.9,.3,1.2)}
+.ts.out{opacity:0;transform:translateX(20px);transition:.4s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes pop{from{opacity:0;transform:translateY(40%) scale(.9)}}
+@keyframes pl{from{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 50%,transparent)}to{box-shadow:0 0 0 8px transparent}}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+@keyframes rn{from{stroke-dashoffset:163.4}}
+@keyframes gr{from{width:0}}
+@keyframes gh{from{height:0}}
+@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes ti{from{opacity:0;transform:translateY(16px) scale(.96)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap h"><a class="lg" href="#docs"><i class="dot"></i>DocDash</a><nav id="nv"></nav><button class="b" onclick="th()" aria-label="Toggle theme">◐</button></div></header>
+<main class="wrap" id="app"></main>
+<div class="ov" id="ov" onclick="if(event.target===this)cm()"><div class="md card" id="md"></div></div>
+<div id="ts"></div>
+<script>
+const CL=['Central','North','Lakeside','Riverside'],SP=['General Medicine','Pediatrics','Orthopedics','Cardiology'],DY=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],HR=[9,11,13,17,19],V=['docs','my','board','con','ins'],K='dd2';
+const mk=(id,n,s,c,f,a,cu,q)=>({id,n,s,c,f,avg:a,cur:cu,q,st:'In Consultation',delay:0,done:[],hold:[],em:[],dur:[]});
+let D=[mk(1,'Anita Mehta','Cardiology',0,800,12,11,[12,13]),mk(2,'Raj Rao','General Medicine',0,400,10,5,[6,7]),mk(3,'Sara Iyer','Pediatrics',1,500,10,20,[21,22]),mk(4,'Imran Khan','Orthopedics',1,700,15,3,[4,5]),mk(5,'Neha Kapoor','Cardiology',2,900,14,8,[9]),mk(6,'Arjun Nair','General Medicine',2,350,11,15,[16,17]),mk(7,'Meera Das','Pediatrics',3,450,9,2,[3,4]),mk(8,'Vikram Sethi','Orthopedics',3,650,13,6,[7])];
+D[2].st='On Break';D[3].st='Delayed';D[3].delay=10;
+let B=[],S=[],tab=location.hash.slice(1),F={sp:'All',cl:'All',q:'',so:'wait'},cid=1,sim=0,anim=1,prev={},cur={},bk=null,hc=0;
+if(!V.includes(tab))tab='docs';
+const $=i=>document.getElementById(i),gd=i=>D.find(d=>d.id===i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const est=(d,n)=>n*d.avg+d.delay,ahd=(d,t)=>(d.cur!=null?[d.cur,...d.q]:d.q).indexOf(t);
+const stOf=(d,t)=>t===d.cur?'now':d.q.includes(t)?'wait':d.hold.includes(t)?'hold':'done';
+const lab=(d,t)=>(d.em.includes(t)?'E':'#')+t,nxt=d=>Math.max(d.cur||0,...d.q,...d.hold,...d.done)+1;
+const rem=b=>Math.max(0,(b.e||0)-(Date.now()-(b.s||0))/1000),fm=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const hl=h=>(h%12||12)+(h<12?'am':'pm'),wt=(d,h,c)=>Math.round(8+((d*37+h*17+c*11+(d*h)%13*3)%40)+(h<12?10:0)+(d<2?8:0));
+const num=(k,v)=>{cur[k]=v;return `<b class="${k in prev&&prev[k]!==v?'pop':''}">${v}</b>`};
+const pill=d=>`<span class="s ${d.st==='In Consultation'?'ok':d.st==='On Break'?'wn':d.st==='Delayed'?'bd':''}"><i></i>${d.st}</span>`;
+function save(){try{localStorage.setItem(K,JSON.stringify({D,B,S}))}catch(e){}}
+function load(){try{const j=JSON.parse(localStorage.getItem(K));if(j&&j.D){D=j.D;B=j.B;S=j.S;return 1}}catch(e){}return 0}
+function chk(){let ch=0;B.forEach(b=>{const d=gd(b.did),a=ahd(d,b.t),k=a+'|'+d.delay+'|'+d.avg;
+ if(b.k!==k){b.k=k;b.e=a>0?est(d,a)*60:0;b.s=Date.now();ch=1}
+ if(!b.n&&stOf(d,b.t)==='wait'&&a<=2){b.n=1;ch=1;const m=`Dr. ${d.n}: token ${lab(d,b.t)} is ${a} away. Please arrive at the clinic now.`;S.unshift({m,t:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});S=S.slice(0,6);toast('SMS sent: '+m)}});return ch}
+function go(){chk();save();render()}
+function toast(m){const e=document.createElement('div');e.className='ts';e.textContent=m;$('ts').append(e);setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),400)},4200)}
+function th(){const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dk?'light':'dark';try{localStorage.setItem('ddth',r.dataset.theme)}catch(e){}}
+try{const x=localStorage.getItem('ddth');if(x)document.documentElement.dataset.theme=x}catch(e){}
+function setTab(t){tab=t;anim=1;if(location.hash!=='#'+t)location.hash=t;render()}
+function fl(k,v){F[k]=v;anim=1;render()}
+/* doctor actions */
+function fin(d){d.done.push(d.cur);const x=5+Math.floor(Math.random()*26);d.dur=[...d.dur,x].slice(-5);d.avg=+(.4*x+.6*d.avg).toFixed(1)}
+function adv(d,f){if(d.cur!=null){f?fin(d):d.hold.push(d.cur)}d.cur=d.q.length?d.q.shift():null;if(d.cur==null)d.st='Idle';else{d.st='In Consultation';d.delay=0}}
+function cn(i){adv(gd(i),1);go()}
+function mdn(i){const d=gd(i);if(d.cur!=null){fin(d);d.cur=null;d.st='Idle'}go()}
+function dl(i){const d=gd(i);d.delay+=10;d.st='Delayed';go()}
+function sk(i){const d=gd(i);if(d.cur!=null){adv(d,0);go()}}
+function emg(i){const d=gd(i),t=nxt(d);d.q.unshift(t);d.em.push(t);toast('Emergency '+lab(d,t)+' placed first in the queue');go()}
+function ss(i,s){const d=gd(i);d.st=s;if(s==='In Consultation')d.delay=0;go()}
+function rc(i,t){const d=gd(i);d.hold=d.hold.filter(x=>x!==t);d.q.unshift(t);go()}
+function cx(id){const b=B.find(x=>x.id===id),d=gd(b.did);d.q=d.q.filter(x=>x!==b.t);d.hold=d.hold.filter(x=>x!==b.t);B=B.filter(x=>x!==b);go()}
+function sw(){sim=sim?0:1;render()}
+/* booking */
+function op(id){const d=gd(id);bk={id,sh:0};$('md').innerHTML=`<h3 style="margin:0">Book with Dr. ${d.n}</h3><p class="m" style="margin:0">${d.s}, ${CL[d.c]} clinic. Your token will be ${lab(d,nxt(d))}, fee ₹${d.f}.</p><label>Name<input id="pn" placeholder="Optional"></label><label>Mobile number<input id="pp" inputmode="numeric" maxlength="10" placeholder="10 digits for SMS alerts"></label><div class="seg"><button class="b on" onclick="sh(0,this)">Morning 9–1</button><button class="b" onclick="sh(1,this)">Evening 5–8</button></div><div class="row" style="margin:0"><button class="b" onclick="cm()">Cancel</button><button class="b p" style="flex:1" onclick="cf()">Confirm token</button></div>`;$('ov').classList.add('on');setTimeout(()=>$('pn').focus(),150)}
+function sh(i,e){bk.sh=i;[...e.parentNode.children].forEach(x=>x.classList.toggle('on',x===e))}
+function cm(){$('ov').classList.remove('on')}
+function cf(){const ph=$('pp').value.trim();if(!/^\d{10}$/.test(ph)){const m=$('md');m.classList.remove('sk');void m.offsetWidth;m.classList.add('sk');$('pp').focus();return}
+ const d=gd(bk.id),t=nxt(d);d.q.push(t);B.push({id:Date.now(),did:d.id,t,nm:$('pn').value.trim()||'Guest',ph,sh:bk.sh,a0:Math.max(1,ahd(d,t)),n:0});cm();toast('Token '+lab(d,t)+' booked with Dr. '+d.n);setTab('my');go()}
+/* views */
+function grid(){let L=D.filter(d=>(F.sp==='All'||d.s===F.sp)&&(F.cl==='All'||CL[d.c]===F.cl)&&(d.n+' '+d.s).toLowerCase().includes(F.q.toLowerCase()));
+ const w=d=>est(d,(d.cur!=null?1:0)+d.q.length);L.sort((a,b)=>F.so==='fee'?a.f-b.f:F.so==='name'?a.n.localeCompare(b.n):w(a)-w(b));
+ return L.length?L.map((d,i)=>`<div class="card" style="--i:${i}"><div class="r"><div><h3>Dr. ${d.n}</h3><p class="m">${d.s}</p><p class="m">${CL[d.c]} clinic</p></div>${pill(d)}</div><div class="st"><div><small>Now serving</small>${num('c'+d.id,d.cur!=null?'#'+d.cur:'–')}</div><div><small>Est. wait</small><b>${w(d)} min</b></div><div><small>Fee</small><b>₹${d.f}</b></div></div><button class="b p fw" onclick="op(${d.id})">Book token #${nxt(d)}</button></div>`).join(''):'<div class="em">No doctors match your filters.</div>'}
+function vDocs(){return `<div class="chips">${['All',...SP].map(s=>`<button class="b ${F.sp===s?'on':''}" onclick="fl('sp','${s}')">${s}</button>`).join('')}</div><div class="tb"><input placeholder="Search doctor or specialty" value="${esc(F.q)}" oninput="F.q=this.value;$('gl').innerHTML=grid()"><select onchange="fl('cl',this.value)">${['All',...CL].map(c=>`<option ${F.cl===c?'selected':''} value="${c}">${c==='All'?'All clinics':c}</option>`).join('')}</select><select onchange="fl('so',this.value)">${[['wait','Shortest wait'],['fee','Lowest fee'],['name','Name']].map(([v,l])=>`<option value="${v}" ${F.so===v?'selected':''}>${l}</option>`).join('')}</select></div><div class="g" id="gl">${grid()}</div>`}
+function vMy(){if(!B.length)return `<div class="em">No appointments yet.<br><br><button class="b p" onclick="setTab('docs')">Find a doctor</button></div>`;
+ return `<div class="g">${B.map((b,i)=>{const d=gd(b.did),s=stOf(d,b.t),a=ahd(d,b.t),p=s==='wait'?Math.max(0,Math.min(1,1-a/b.a0)):1;
+ const bn=s==='now'?['ok','You are being seen now.']:s==='hold'?['wn','You were marked absent. Ask the front desk to recall your token.']:s==='done'?['','Visit completed.']:a<=2?['wn','Please arrive at the clinic now.']:['','You have time. We text you when you are 2 tokens away.'];
+ return `<div class="card" style="--i:${i}"><div class="rg"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26" style="stroke-dashoffset:${163.4*(1-p)}"/></svg><div><span class="lb">Token</span><div class="big" style="font-size:36px">${num('t'+b.id,lab(d,b.t))}</div></div></div><p class="m" style="margin-top:12px">Dr. ${d.n}, ${CL[d.c]} clinic, ${b.sh?'evening':'morning'} shift</p><div class="r"><span class="m">${s==='wait'?`${a} ahead, now serving #${d.cur}`:s}</span>${s==='wait'?`<span class="cd" data-b="${b.id}">${fm(rem(b))}</span>`:''}</div><div class="bn ${bn[0]}">${bn[1]}</div>${s==='wait'||s==='hold'?`<div class="row"><button class="b" onclick="cx(${b.id})">Cancel token</button></div>`:''}</div>`}).join('')}</div><h3 style="margin:28px 0 4px">SMS inbox</h3>${S.length?S.map(x=>`<div class="sm">${esc(x.m)}<small>${x.t}</small></div>`).join(''):'<p class="m">Alerts arrive here when you are 2 tokens away.</p>'}`}
+function vBoard(){const L=D.filter(d=>F.cl==='All'||CL[d.c]===F.cl);
+ return `<div class="tb"><div class="chips" style="margin:0;flex:1">${['All',...CL].map(c=>`<button class="b ${F.cl===c?'on':''}" onclick="fl('cl','${c}')">${c}</button>`).join('')}</div><button class="b ${sim?'p':''}" onclick="sw()">Live demo ${sim?'on':'off'}</button></div><div class="g">${L.map((d,i)=>{const tot=d.done.length+d.q.length+(d.cur!=null?1:0);
+ return `<div class="card" style="--i:${i}"><div class="r"><div><h3>Dr. ${d.n}</h3><p class="m">${d.s}, ${CL[d.c]}</p></div>${pill(d)}</div><span class="lb" style="margin-top:14px">Now serving</span><div class="big">${num('b'+d.id,d.cur!=null?lab(d,d.cur):'–')}</div><p class="m" style="margin-top:10px">Next: ${d.q.slice(0,3).map(t=>lab(d,t)).join(', ')||'none'}</p><div class="bar"><i style="--w:${tot?d.done.length/tot*100:0}%"></i></div><p class="m">${d.done.length} served, ${d.q.length} waiting</p></div>`}).join('')}</div>`}
+function vCon(){const d=gd(cid);
+ return `<div class="tb"><select onchange="cid=+this.value;render()">${D.map(x=>`<option value="${x.id}" ${x.id===cid?'selected':''}>Dr. ${x.n} (${x.s})</option>`).join('')}</select></div><div class="card"><div class="r"><div><span class="lb">Now serving</span><div class="big">${num('k'+d.id,d.cur!=null?lab(d,d.cur):'–')}</div></div>${pill(d)}</div><div class="row"><button class="b p" onclick="cn(${d.id})">Call next patient</button><button class="b" onclick="mdn(${d.id})">Mark completed</button><button class="b" onclick="dl(${d.id})">Delay 10 mins${d.delay?` (+${d.delay})`:''}</button><button class="b" onclick="sk(${d.id})">Patient absent, skip</button><button class="b" style="color:var(--bad)" onclick="emg(${d.id})">Emergency patient</button></div><div class="row"><button class="b ${d.st==='In Consultation'?'on':''}" onclick="ss(${d.id},'In Consultation')">In consultation</button><button class="b ${d.st==='On Break'?'on':''}" onclick="ss(${d.id},'On Break')">On break</button></div><span class="lb" style="margin-top:18px">Queue</span><div class="q">${d.q.map(t=>`<span class="${d.em.includes(t)?'e':''}">${lab(d,t)}</span>`).join('')||'<span>Empty</span>'}</div><span class="lb">Holding queue (absent)</span><div class="q">${d.hold.map(t=>`<span>${lab(d,t)}<button onclick="rc(${d.id},${t})">Recall</button></span>`).join('')||'<span>None</span>'}</div><span class="lb" style="margin-top:14px">Average consult, EWMA of last 5: ${d.avg} min</span><div class="sp">${d.dur.map(x=>`<i style="--h:${x*3}%" title="${x} min"></i>`).join('')||'<span class="m">Complete a consult to see pacing.</span>'}</div></div>`}
+function vIns(){const c=hc,all=[];DY.forEach((_,i)=>HR.forEach(h=>all.push([i,h,wt(i,h,c)])));const b=all.reduce((x,y)=>y[2]<x[2]?y:x);
+ return `<div class="tb"><select onchange="hc=+this.value;anim=1;render()">${CL.map((x,i)=>`<option value="${i}" ${hc===i?'selected':''}>${x} clinic</option>`).join('')}</select></div><div class="card"><h3>Average wait by day and hour</h3><p class="m">Quietest slot: ${DY[b[0]]} ${hl(b[1])}, about ${b[2]} min.</p><div class="hm"><span></span>${HR.map(h=>`<small>${hl(h)}</small>`).join('')}${DY.map((x,i)=>`<small>${x}</small>`+HR.map((h,j)=>{const w=wt(i,h,c);return `<i class="ce ${w===b[2]?'bs':''}" style="--v:${Math.min(100,w*2)};--j:${i*5+j}" title="${x} ${hl(h)}: about ${w} min"></i>`}).join('')).join('')}</div></div>`}
+function render(){cur={};const v={docs:vDocs,my:vMy,board:vBoard,con:vCon,ins:vIns}[tab]();const a=$('app');a.className='wrap'+(anim?' in':'');a.innerHTML=v;prev=cur;anim=0;
+ $('nv').innerHTML=[['docs','Doctors'],['my','My queue'],['board','Live board'],['con','Console'],['ins','Insights']].map(([k,l])=>`<button class="t ${k===tab?'on':''}" onclick="setTab('${k}')">${l}${k==='my'&&B.length?`<span class="n">${B.length}</span>`:''}</button>`).join('')}
+/* boot */
+onhashchange=()=>{const t=location.hash.slice(1);if(V.includes(t)&&t!==tab){tab=t;anim=1;render()}};
+addEventListener('storage',e=>{if(e.key===K){load();render()}});
+addEventListener('keydown',e=>{if(e.key==='Escape')cm()});
+document.addEventListener('click',e=>{const b=e.target.closest('.b');if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement('span'),z=Math.max(r.width,r.height);s.className='rp';s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;b.append(s);setTimeout(()=>s.remove(),600)});
+setInterval(()=>{document.querySelectorAll('.cd').forEach(e=>{const b=B.find(x=>x.id==e.dataset.b);if(b)e.textContent=fm(rem(b))});if(chk()){save();render()}},1000);
+setInterval(()=>{if(sim){D.forEach(d=>{if(d.st==='In Consultation'&&Math.random()<.7)adv(d,1)});go()}},6000);
+load()||save();chk();render();
+</script>
+</body>
+</html>
